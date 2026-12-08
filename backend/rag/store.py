@@ -1,10 +1,10 @@
 
 import json
 import re
+import os
 from pathlib import Path
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from backend.config import settings
 
@@ -15,11 +15,23 @@ _model = None
 
 SUPPORTED_FILES = {".txt", ".md", ".pdf"}
 
+DISABLE_EMBEDDINGS = (
+    os.getenv("CIVICAGENT_DISABLE_EMBEDDINGS", "false").lower()
+    == "true"
+)
+
 
 def get_embedding_model():
     global _model
 
+    if DISABLE_EMBEDDINGS:
+        raise RuntimeError(
+            "Embeddings disabled for low-memory deployment."
+        )
+
     if _model is None:
+        from sentence_transformers import SentenceTransformer
+
         print(f"Loading embedding model: {MODEL_NAME}")
         _model = SentenceTransformer(MODEL_NAME)
 
@@ -54,7 +66,7 @@ def _chunks(text, size=900, overlap=120):
 
 
 def _files():
-    """Find supported knowledge-base files, excluding README placeholders."""
+    """Find supported knowledge-base files."""
     for domain in DOMAINS:
         folder = settings.data_dir / domain
         folder.mkdir(parents=True, exist_ok=True)
@@ -116,7 +128,6 @@ def load_documents():
         encoding="utf-8"
     )
 
-    # Remove old embedding cache after re-indexing.
     cache_file = settings.storage_dir / "embedding_cache.json"
 
     if cache_file.exists():
@@ -138,11 +149,53 @@ def _cosine(a, b):
     return float(np.dot(a, b) / denominator)
 
 
+def _keyword_retrieve(records, query, limit):
+    """Lightweight lexical retrieval without ML dependencies."""
+
+    stopwords = {
+        "the", "is", "are", "a", "an", "and", "or", "of",
+        "to", "in", "for", "with", "on", "what", "how",
+        "why", "when", "where", "explain", "describe",
+        "tell", "me", "about", "please", "can", "you",
+        "give", "show", "simple", "example"
+    }
+
+    query_terms = {
+        word for word in re.findall(r"\w+", query.lower())
+        if len(word) > 2 and word not in stopwords
+    }
+
+    if not query_terms:
+        return []
+
+    scored = []
+
+    for record in records:
+        document_terms = set(
+            re.findall(r"\w+", record["text"].lower())
+        )
+
+        overlap = query_terms & document_terms
+
+        if overlap:
+            score = len(overlap) / len(query_terms)
+            scored.append((score, record))
+
+    ranked = sorted(
+        scored,
+        key=lambda item: item[0],
+        reverse=True
+    )
+
+    return [
+        record for score, record in ranked[:limit]
+    ]
+
 
 def retrieve(domain, query, limit=4):
-    """Retrieve relevant chunks while filtering weak matches."""
-
-    MIN_SIMILARITY = 0.30
+    """Retrieve relevant chunks using embeddings locally
+    and keyword matching in low-memory deployments.
+    """
 
     documents_file = settings.storage_dir / "documents.json"
 
@@ -167,29 +220,13 @@ def retrieve(domain, query, limit=4):
     if not records:
         return []
 
-    # Remove common words before checking keyword relevance.
-    stopwords = {
-        "the", "is", "are", "a", "an", "and", "or", "of",
-        "to", "in", "for", "with", "on", "what", "how",
-        "why", "when", "where", "explain", "describe",
-        "tell", "me", "about", "please", "can", "you",
-        "give", "show", "simple", "example"
-    }
-
-    query_terms = {
-        word for word in re.findall(r"\w+", query.lower())
-        if len(word) > 2 and word not in stopwords
-    }
-
-    def has_keyword_match(text):
-        document_terms = set(
-            re.findall(r"\w+", text.lower())
-        )
-        return bool(query_terms & document_terms)
-
-    cache_file = settings.storage_dir / "embedding_cache.json"
+    # Cloud mode: avoid loading Sentence Transformers and PyTorch.
+    if DISABLE_EMBEDDINGS:
+        return _keyword_retrieve(records, query, limit)
 
     try:
+        cache_file = settings.storage_dir / "embedding_cache.json"
+
         if cache_file.exists():
             cache = json.loads(
                 cache_file.read_text(encoding="utf-8")
@@ -217,11 +254,7 @@ def retrieve(domain, query, limit=4):
                 cache[cache_key]
             )
 
-            # Require both semantic similarity and keyword relevance.
-            if (
-                score >= MIN_SIMILARITY
-                and has_keyword_match(record["text"])
-            ):
+            if score >= 0.30:
                 scored.append((score, record))
 
         cache_file.write_text(
@@ -241,27 +274,6 @@ def retrieve(domain, query, limit=4):
 
     except Exception as exc:
         print(f"Embedding retrieval failed: {exc}")
+        print("Using keyword-based retrieval fallback.")
 
-        # Safe lexical fallback: do not return unrelated documents.
-        scored = []
-
-        for record in records:
-            document_terms = set(
-                re.findall(r"\w+", record["text"].lower())
-            )
-
-            overlap = query_terms & document_terms
-
-            if overlap:
-                score = len(overlap) / max(1, len(query_terms))
-                scored.append((score, record))
-
-        ranked = sorted(
-            scored,
-            key=lambda item: item[0],
-            reverse=True
-        )
-
-        return [
-            record for score, record in ranked[:limit]
-        ]
+        return _keyword_retrieve(records, query, limit)
