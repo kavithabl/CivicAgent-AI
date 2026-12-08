@@ -1,0 +1,103 @@
+{
+    "total": 16,
+    "correct": 16,
+    "accuracy_percent": 100.0,
+    "details": [
+        {
+            "question": "How can I apply for a national scholarship?",
+            "expected": "education",
+            "predicted": "education",
+            "passed": true
+        },
+        {
+            "question": "How do I recover my OTR number?",
+            "expected": "education",
+            "predicted": "education",
+            "passed": true
+        },
+        {
+            "question": "When will the NEET admit card be released?",
+            "expected": "education",
+            "predicted": "education",
+            "passed": true
+        },
+        {
+            "question": "What is the UGC scholarship scheme?",
+            "expected": "education",
+            "predicted": "education",
+            "passed": true
+        },
+        {
+            "question": "How can I apply for a driving licence?",
+            "expected": "transport",
+            "predicted": "transport",
+            "passed": true
+        },
+        {
+            "question": "How do I check my vehicle registration?",
+            "expected": "transport",
+            "predicted": "transport",
+            "passed": true
+        },
+        {
+            "question": "How can I book an IRCTC train ticket?",
+            "expected": "transport",
+            "predicted": "transport",
+            "passed": true
+        },
+        {
+            "question": "Where can I pay my traffic challan?",
+            "expected": "transport",
+            "predicted": "transport",
+            "passed": true
+        },
+        {
+            "question": "How do I register a public grievance?",
+            "expected": "civic",
+            "predicted": "civic",
+            "passed": true
+        },
+        {
+            "question": "How can I get a UDID card?",
+            "expected": "civic",
+            "predicted": "civic",
+            "passed": true
+        },
+        {
+            "question": "How do I complain about garbage collection?",
+            "expected": "civic",
+            "predicted": "civic",
+            "passed": true
+        },
+        {
+            "question": "How can I apply for a birth certificate?",
+            "expected": "civic",
+            "predicted": "civic",
+            "passed": true
+        },
+        {
+            "question": "Explain the difference between AI and machine learning.",
+            "expected": "general",
+            "predicted": "general",
+            "passed": true
+        },
+        {
+            "question": "What is cloud computing?",
+            "expected": "general",
+            "predicted": "general",
+            "passed": true
+        },
+        {
+            "question": "Explain object-oriented programming.",
+            "expected": "general",
+            "predicted": "general",
+            "passed": true
+        },
+        {
+            "question": "What are the advantages of renewable energy?",
+            "expected": "general",
+            "predicted": "general",
+            "passed": true
+        }
+    ]
+}

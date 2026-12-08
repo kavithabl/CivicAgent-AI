@@ -1,0 +1,10 @@
+{
+    "purpose": "CivicAgent AI evaluation",
+    "datasets": {
+        "multiwoz_2.2": 30,
+        "hotpotqa": 30,
+        "xquad_hindi": 100,
+        "squad_v2": 100
+    },
+    "note": "Evaluation samples only, not government-service knowledge."
+}

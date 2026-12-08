@@ -1,0 +1,36 @@
+{
+    "hotpotqa": {
+        "records": 30,
+        "questions": 30,
+        "answers": 30,
+        "supporting_evidence": 30,
+        "purpose": "Multi-hop reasoning and evidence evaluation"
+    },
+    "multiwoz_2.2": {
+        "records": 30,
+        "dialogues": 30,
+        "turns": 452,
+        "services": {
+            "restaurant": 18,
+            "train": 18,
+            "taxi": 8,
+            "attraction": 10,
+            "hotel": 8
+        },
+        "purpose": "Conversation continuity and dialogue evaluation"
+    },
+    "squad_v2": {
+        "records": 100,
+        "questions": 100,
+        "answerable": 45,
+        "unanswerable": 55,
+        "purpose": "Answerability and abstention evaluation"
+    },
+    "xquad_hindi": {
+        "records": 100,
+        "questions": 100,
+        "contexts": 100,
+        "answers": 100,
+        "purpose": "Hindi question-answering evaluation"
+    }
+}

@@ -1,0 +1,98 @@
+[
+    {
+        "expected_domain": "education",
+        "predicted_domain": "education",
+        "routing_passed": true,
+        "question": "How can I recover my forgotten OTR number on the National Scholarship Portal?",
+        "retrieved_count": 5,
+        "documents": [
+            {
+                "source": "education\\NSP_FAQsORApplicationUsermanul_V2.2.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "education\\NSP_FAQsORApplicationUsermanul_V2.2.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "education\\OTR FAQ v1.4.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "education\\NSP_FAQsORApplicationUsermanul_V2.2.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "education\\OTR FAQ v1.4.pdf",
+                "score": "N/A"
+            }
+        ],
+        "error": null
+    },
+    {
+        "expected_domain": "transport",
+        "predicted_domain": "transport",
+        "routing_passed": true,
+        "question": "What is the procedure to apply for a driving licence in India?",
+        "retrieved_count": 2,
+        "documents": [
+            {
+                "source": "transport\\Driving-License.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "transport\\Driving-License.pdf",
+                "score": "N/A"
+            }
+        ],
+        "error": null
+    },
+    {
+        "expected_domain": "civic",
+        "predicted_domain": "civic",
+        "routing_passed": true,
+        "question": "How can I complain about garbage not being collected in my area?",
+        "retrieved_count": 4,
+        "documents": [
+            {
+                "source": "civic\\03_Municipal_Complaints_Guide.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "civic\\03_Municipal_Complaints_Guide.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "civic\\03_Municipal_Complaints_Guide.pdf",
+                "score": "N/A"
+            },
+            {
+                "source": "civic\\03_Municipal_Complaints_Guide.pdf",
+                "score": "N/A"
+            }
+        ],
+        "error": null
+    },
+    {
+        "expected_domain": "general",
+        "predicted_domain": "general",
+        "routing_passed": true,
+        "question": "Explain object-oriented programming with a simple example.",
+        "retrieved_count": 3,
+        "documents": [
+            {
+                "source": "general\\programming_fundamentals.md",
+                "score": "N/A"
+            },
+            {
+                "source": "general\\computer_science_fundamentals.md",
+                "score": "N/A"
+            },
+            {
+                "source": "general\\computer_science_fundamentals.md",
+                "score": "N/A"
+            }
+        ],
+        "error": null
+    }
+]
